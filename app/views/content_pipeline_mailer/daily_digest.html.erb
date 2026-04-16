@@ -1,0 +1,52 @@
+<% if @published_items.any? %>
+  <p style="font-size: 20px; font-weight: 700; color: #2D2436; margin: 0 0 16px 0;">
+    <%= @published_items.size %> item<%= "s" unless @published_items.size == 1 %> published yesterday
+  </p>
+
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin-bottom: 24px;">
+    <% @published_items.each do |item| %>
+      <tr>
+        <td style="padding: 10px 0; border-bottom: 1px solid #F0EDF3;">
+          <p style="font-size: 14px; font-weight: 600; color: #2D2436; margin: 0 0 2px 0;">
+            <%= item.headline %>
+          </p>
+          <p style="font-size: 12px; color: #5C5366; margin: 0;">
+            <%= item.output_destination&.name %>
+            <% if item.published_url.present? %>
+              · <a href="<%= item.published_url %>" style="color: #DA2C5F;">View →</a>
+            <% end %>
+          </p>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+<% else %>
+  <p style="font-size: 20px; font-weight: 700; color: #2D2436; margin: 0 0 8px 0;">
+    Nothing published yesterday
+  </p>
+  <p style="font-size: 15px; color: #5C5366; margin: 0 0 24px 0; line-height: 1.5;">
+    No content went out in the last 24 hours.
+    <% if @pending_count > 0 %>
+      There <%= @pending_count == 1 ? "is" : "are" %> <%= @pending_count %> item<%= "s" unless @pending_count == 1 %> waiting for review.
+    <% end %>
+  </p>
+<% end %>
+
+<% if @pending_count > 0 %>
+  <p style="font-size: 15px; color: #5C5366; margin: 0 0 16px 0; line-height: 1.5;">
+    <strong style="color: #2D2436;"><%= @pending_count %> item<%= "s" unless @pending_count == 1 %> pending review.</strong>
+    Head to the admin panel to approve or reject.
+  </p>
+
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+    <tr>
+      <td>
+        <a href="<%= @review_url %>" style="display: inline-block; padding: 12px 24px; background-color: #DA2C5F; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px;">Review pending items →</a>
+      </td>
+    </tr>
+  </table>
+<% else %>
+  <p style="font-size: 14px; color: #5C5366; margin: 0;">
+    No items pending. Pipeline is clear.
+  </p>
+<% end %>

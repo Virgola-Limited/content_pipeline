@@ -1,0 +1,16 @@
+<p style="font-size: 20px; font-weight: 700; color: #2D2436; margin: 0 0 16px 0;">
+  <%= @new_count %> new content item<%= "s" unless @new_count == 1 %> to review
+</p>
+
+<p style="font-size: 15px; color: #5C5366; margin: 0 0 24px 0; line-height: 1.5;">
+  The content pipeline just ran and picked up <%= @new_count %> new item<%= "s" unless @new_count == 1 %>.
+  Head to the admin panel to review, approve, or reject them.
+</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-top: 8px;">
+  <tr>
+    <td>
+      <a href="<%= @review_url %>" style="display: inline-block; padding: 12px 24px; background-color: #DA2C5F; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px;">Review content items →</a>
+    </td>
+  </tr>
+</table>
