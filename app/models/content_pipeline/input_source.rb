@@ -12,7 +12,7 @@ module ContentPipeline
     scope :rss, -> { where(source_type: "rss") }
 
     def self.ransackable_attributes(auth_object = nil)
-      %w[name feed_url source_type active created_at updated_at id]
+      %w[name feed_url source_type active keyword_filter created_at updated_at id]
     end
 
     def self.ransackable_associations(auth_object = nil)

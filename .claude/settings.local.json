@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/chris/Code/rate_my_flat_app/**)",
+      "Bash(bundle exec:*)"
+    ]
+  }
+}
