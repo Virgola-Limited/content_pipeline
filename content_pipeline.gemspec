@@ -7,7 +7,10 @@ Gem::Specification.new do |s|
 
   s.files = Dir["{app,lib,db}/**/*"]
 
-  s.add_dependency "rails", ">= 7.1"
+  s.add_dependency "railties", ">= 7.1"
+  s.add_dependency "activerecord", ">= 7.1"
+  s.add_dependency "activejob", ">= 7.1"
+  s.add_dependency "actionmailer", ">= 7.1"
   s.add_dependency "anthropic", "~> 1.25"
   s.add_dependency "x"
   s.add_dependency "rss"
