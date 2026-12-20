@@ -1,3 +1,5 @@
+require "anthropic"
+
 module ContentPipeline
   class TransformContentService
     BLOG_SYSTEM_PROMPT = <<~PROMPT.freeze
